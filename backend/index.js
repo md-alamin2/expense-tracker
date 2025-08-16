@@ -34,7 +34,7 @@ async function run() {
 
     // post apis
     app.post("/expenses", async(req, res)=>{
-      const { title, amount, date, user, category } = req.body;
+      const { title, amount, date, category } = req.body;
       // Validation
       if (!title || typeof title !== 'string' || title.trim().length < 3) {
         return res.status(400).json({ error: 'Title is required and must be at least 3 characters.' });
@@ -45,7 +45,7 @@ async function run() {
       if (!date || isNaN(new Date(date).getTime())) {
         return res.status(400).json({ error: 'Date is required and must be a valid date.' });
       }
-      const newExpense = { title, amount, date, user, category };
+      const newExpense = { title, amount, date, category };
       const result = await expensesCollection.insertOne(newExpense);
       res.send(result);
     })
@@ -53,7 +53,7 @@ async function run() {
     // patch api
     app.patch("/expenses/:id", async(req, res)=>{
       const id = req.params.id;
-      const { title, amount, date, user, category } = req.body;
+      const { title, amount, date, category } = req.body;
       // Validation
       if (!title || typeof title !== 'string' || title.trim().length < 3) {
         return res.status(400).json({ error: 'Title is required and must be at least 3 characters.' });
@@ -65,7 +65,7 @@ async function run() {
         return res.status(400).json({ error: 'Date is required and must be a valid date.' });
       }
       const query = { _id: new ObjectId(id) };
-      const updatedExpense = { title, amount, date, user, category };
+      const updatedExpense = { title, amount, date, category };
       const result = await expensesCollection.updateOne(query, { $set: updatedExpense });
       res.send(result);
     })
